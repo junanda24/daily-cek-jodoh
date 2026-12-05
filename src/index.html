@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>CEK JODOH!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #FBF6EC;
+        --surface: #FFFDF7;
+        --surface-2: #F5EBD7;
+        --ink: #2B1B12;
+        --ink-soft: #5A4232;
+        --maroon: #7A1F1F;
+        --maroon-deep: #5E1616;
+        --gold: #B98A1D;
+        --gold-deep: #7C5A0E;
+        --line: #E3D3B8;
+        --good: #3E6B2F;
+        --bad: #A02C1D;
+        --shadow: 0 10px 30px rgba(90, 52, 18, 0.10);
+        --radius: 18px;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1D120B;
+          --surface: #2A1B10;
+          --surface-2: #38251A;
+          --ink: #F5EAD6;
+          --ink-soft: #D8C3A5;
+          --maroon: #E08A76;
+          --maroon-deep: #F0A48F;
+          --gold: #D9A93F;
+          --gold-deep: #D9A93F;
+          --line: #4A3423;
+          --good: #9CC184;
+          --bad: #F0917F;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Batik kawung pattern — original geometric SVG, low opacity */
+      .batik-bg {
+        position: fixed; inset: 0; z-index: -1; pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%237A1F1F' stroke-width='1.4'%3E%3Ccircle cx='48' cy='48' r='26'/%3E%3Ccircle cx='48' cy='10' r='26'/%3E%3Ccircle cx='48' cy='86' r='26'/%3E%3Ccircle cx='10' cy='48' r='26'/%3E%3Ccircle cx='86' cy='48' r='26'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3C/g%3E%3C/svg%3E");
+        opacity: 0.055;
+      }
+      @media (prefers-color-scheme: dark) { .batik-bg { opacity: 0.09; } }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 40px; }
+      h1, h2, .serif { font-family: "Playfair Display", Georgia, serif; }
+      /* ---------- Hero ---------- */
+      .hero { text-align: center; padding: 18px 4px 6px; }
+      .hero .rule { display: flex; align-items: center; gap: 12px; justify-content: center; margin-bottom: 10px; }
+      .hero .rule span { height: 2px; width: 52px; background: var(--gold); border-radius: 2px; }
+      .hero .rule svg { color: var(--maroon); flex: none; }
+      .hero h1 { margin: 0; font-size: 2.35rem; letter-spacing: 0.01em; color: var(--maroon); font-weight: 800; }
+      .hero .sub { margin: 4px 0 0; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.8rem; color: var(--gold-deep); }
+      .hero p.lead { margin: 12px auto 0; max-width: 46ch; color: var(--ink-soft); font-size: 0.98rem; }
+      /* ---------- Cards & form ---------- */
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 18px; margin-top: 18px;
+      }
+      .card h2 { margin: 0 0 4px; font-size: 1.3rem; color: var(--maroon); }
+      .card .hint { margin: 0 0 12px; color: var(--ink-soft); font-size: 0.9rem; }
+      .person { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--surface); }
+      .person + .person { margin-top: 14px; }
+      .person-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+      .person-badge {
+        width: 34px; height: 34px; border-radius: 50%; flex: none;
+        display: grid; place-items: center; font-weight: 800; color: #FFF7E8;
+        background: var(--maroon); font-size: 1rem;
+      }
+      .person-b .person-badge { background: var(--gold-deep); }
+      .person-head strong { font-size: 1.02rem; }
+      label.field { display: block; margin-top: 10px; }
+      label.field > span { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 5px; }
+      input[type="text"], input[type="date"] {
+        width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; font-size: 1rem;
+        color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px;
+      }
+      input:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--gold-deep); }
+      input[aria-invalid="true"] { border-color: var(--bad); }
+      .err { display: none; margin-top: 6px; color: var(--bad); font-size: 0.86rem; font-weight: 600; }
+      .err.show { display: block; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      button, .btn {
+        min-height: 48px; padding: 10px 18px; border-radius: 12px; border: 1.5px solid transparent;
+        font: inherit; font-weight: 700; font-size: 0.98rem; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        text-decoration: none; transition: transform 0.12s ease, background 0.15s ease;
+      }
+      button:active, .btn:active { transform: scale(0.98); }
+      button:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .btn-primary { background: var(--maroon); color: #FFF7E8; flex: 1 1 200px; }
+      .btn-primary:hover { background: var(--maroon-deep); }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #2B1408; } .btn-primary:hover { background: var(--maroon); } }
+      .btn-ghost { background: transparent; color: var(--maroon); border-color: var(--maroon); }
+      .btn-gold { background: var(--gold); color: #2B1B12; }
+      .btn-wa { background: #1F7A43; color: #FFFFFF; }
+      /* ---------- Result ---------- */
+      #hasil { display: none; }
+      #hasil.show { display: block; }
+      .verdict { text-align: center; padding: 26px 18px 20px; position: relative; overflow: hidden; }
+      .verdict::before {
+        content: ""; position: absolute; inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23B98A1D' stroke-width='1.4'%3E%3Ccircle cx='48' cy='48' r='26'/%3E%3Ccircle cx='48' cy='10' r='26'/%3E%3Ccircle cx='48' cy='86' r='26'/%3E%3Ccircle cx='10' cy='48' r='26'/%3E%3Ccircle cx='86' cy='48' r='26'/%3E%3C/g%3E%3C/svg%3E");
+        opacity: 0.10; pointer-events: none;
+      }
+      .verdict .versus { font-weight: 700; color: var(--ink-soft); font-size: 0.95rem; position: relative; }
+      .verdict .cat-name { font-family: "Playfair Display", Georgia, serif; font-size: 3rem; line-height: 1.05; margin: 6px 0 2px; color: var(--maroon); font-weight: 800; position: relative; }
+      .verdict .cat-total { color: var(--gold-deep); font-weight: 800; letter-spacing: 0.06em; font-size: 0.85rem; text-transform: uppercase; position: relative; }
+      .verdict .cat-arti { margin: 12px auto 0; max-width: 48ch; color: var(--ink); position: relative; }
+      .meter-wrap { margin: 20px auto 0; max-width: 420px; position: relative; }
+      .meter { height: 16px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+      .meter-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--maroon)); }
+      .meter-meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; }
+      .meter-score { font-family: "Playfair Display", Georgia, serif; font-size: 1.9rem; font-weight: 800; color: var(--maroon); }
+      .meter-score small { font-size: 1rem; color: var(--ink-soft); font-family: "Plus Jakarta Sans", sans-serif; font-weight: 600; }
+      .meter-label { font-weight: 800; color: var(--gold-deep); }
+      .stagger > * { opacity: 0; transform: translateY(14px); animation: rise 0.55s ease forwards; }
+      .stagger > *:nth-child(1) { animation-delay: 0.05s; }
+      .stagger > *:nth-child(2) { animation-delay: 0.16s; }
+      .stagger > *:nth-child(3) { animation-delay: 0.27s; }
+      .stagger > *:nth-child(4) { animation-delay: 0.38s; }
+      .stagger > *:nth-child(5) { animation-delay: 0.49s; }
+      .stagger > *:nth-child(6) { animation-delay: 0.60s; }
+      @keyframes rise { to { opacity: 1; transform: none; } }
+      /* Weton cards */
+      .weton-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 560px) { .weton-grid { grid-template-columns: 1fr 1fr; } }
+      .weton-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: var(--surface); }
+      .weton-card .who { font-weight: 800; color: var(--maroon); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+      .weton-card .wname { font-family: "Playfair Display", Georgia, serif; font-size: 1.55rem; font-weight: 700; margin: 2px 0 0; }
+      .neptu-big { display: inline-flex; align-items: baseline; gap: 6px; margin-top: 6px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 4px 12px; }
+      .neptu-big b { font-size: 1.35rem; color: var(--maroon); }
+      .neptu-big span { font-size: 0.82rem; color: var(--ink-soft); font-weight: 600; }
+      .watak { margin-top: 12px; font-size: 0.92rem; }
+      .watak dt { font-weight: 800; color: var(--gold-deep); font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; margin-top: 10px; }
+      .watak dd { margin: 2px 0 0; color: var(--ink-soft); }
+      /* Hari baik */
+      .day-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .day-list li { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--surface); }
+      .day-num { font-family: "Playfair Display", Georgia, serif; font-size: 1.5rem; font-weight: 800; color: var(--gold-deep); min-width: 34px; text-align: center; }
+      .day-list .d-main { font-weight: 700; }
+      .day-list .d-sub { color: var(--ink-soft); font-size: 0.88rem; }
+      .day-list .d-neptu { margin-left: auto; font-weight: 800; color: var(--maroon); white-space: nowrap; }
+      /* Details / cara hitung */
+      details.calc { padding: 0; overflow: hidden; }
+      details.calc summary {
+        list-style: none; cursor: pointer; padding: 18px; min-height: 48px;
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        font-family: "Playfair Display", Georgia, serif; font-size: 1.3rem; font-weight: 700; color: var(--maroon);
+      }
+      details.calc summary::-webkit-details-marker { display: none; }
+      details.calc summary svg { transition: transform 0.2s ease; flex: none; color: var(--gold-deep); }
+      details.calc[open ] summary svg { transform: rotate(180deg); }
+      .calc-body { padding: 0 18px 18px; }
+      .steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+      .steps b { color: var(--maroon); }
+      .tables { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+      @media (min-width: 560px) { .tables { grid-template-columns: 1fr 1fr; } }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+      caption { text-align: left; font-weight: 800; color: var(--gold-deep); padding-bottom: 6px; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; }
+      th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+      th { color: var(--ink-soft); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+      td.num, th.num { text-align: right; font-weight: 700; }
+      /* Ensiklopedia */
+      .ens-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      @media (min-width: 560px) { .ens-grid { grid-template-columns: repeat(4, 1fr); } }
+      .ens-btn {
+        flex-direction: column; gap: 2px; padding: 14px 8px; min-height: 84px;
+        background: var(--surface); border: 1.5px solid var(--line); color: var(--ink); border-radius: 14px;
+      }
+      .ens-btn .e-name { font-family: "Playfair Display", Georgia, serif; font-size: 1.2rem; font-weight: 700; color: var(--maroon); }
+      .ens-btn .e-score { font-size: 0.8rem; color: var(--ink-soft); font-weight: 600; }
+      .ens-btn[aria-pressed="true"] { border-color: var(--maroon); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--maroon); }
+      .ens-detail { margin-top: 14px; border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 12px; padding: 14px 16px; background: var(--surface); display: none; }
+      .ens-detail.show { display: block; }
+      .ens-detail h3 { margin: 0 0 4px; font-family: "Playfair Display", Georgia, serif; color: var(--maroon); font-size: 1.35rem; }
+      .ens-detail p { margin: 6px 0 0; }
+      .ens-detail .saran-label { font-weight: 800; color: var(--gold-deep); font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; margin-top: 12px; }
+      /* Riwayat */
+      .hist-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .hist-item { display: flex; align-items: stretch; gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+      .hist-open { flex: 1; text-align: left; background: transparent; border: 0; border-radius: 0; padding: 10px 14px; min-height: 56px; flex-direction: column; align-items: flex-start; gap: 0; justify-content: center; color: var(--ink); }
+      .hist-open .h-names { font-weight: 700; }
+      .hist-open .h-meta { font-size: 0.85rem; color: var(--ink-soft); }
+      .hist-open .h-meta b { color: var(--maroon); }
+      .hist-del { background: transparent; border: 0; border-left: 1px solid var(--line); border-radius: 0; color: var(--bad); padding: 0 14px; min-width: 52px; }
+      .hist-empty { color: var(--ink-soft); font-size: 0.92rem; margin: 0; }
+      .hist-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .link-btn { background: none; border: 0; color: var(--bad); font-weight: 700; min-height: 44px; padding: 6px 8px; font-size: 0.9rem; }
+      /* Toast */
+      .toast {
+        position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate(-50%, 80px);
+        background: var(--ink); color: var(--bg); padding: 12px 22px; border-radius: 999px; font-weight: 700;
+        box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: transform 0.25s ease, opacity 0.25s ease; z-index: 50;
+      }
+      .toast.show { transform: translate(-50%, 0); opacity: 1; }
+      #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+      footer { margin-top: 28px; text-align: center; color: var(--ink-soft); font-size: 0.88rem; padding: 0 8px; }
+      footer .disc { font-style: italic; }
+      footer .src { font-weight: 600; margin-top: 6px; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .stagger > * { opacity: 1; transform: none; animation: none; }
+        button, .btn, .toast, details.calc summary svg { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="batik-bg" aria-hidden="true"></div>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <header class="hero">
+        <div class="rule" aria-hidden="true">
+          <span></span>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>
+          <span></span>
+        </div>
+        <h1>Cek Jodoh!</h1>
+        <p class="sub">Primbon Jodoh Jawa</p>
+        <p class="lead">Masukkan tanggal lahir dua insan, lalu biarkan weton dan neptu bercerita tentang kecocokan menurut primbon Jawa klasik.</p>
+      </header>
+
+      <!-- ============ FORM ============ -->
+      <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title">Dua Tanggal Lahir</h2>
+        <p class="hint">Isi nama dan tanggal lahir kedua pihak, lalu tekan tombol hitung.</p>
+        <form id="form" novalidate>
+          <div class="person person-a">
+            <div class="person-head"><span class="person-badge" aria-hidden="true">A</span><strong>Pihak A</strong></div>
+            <label class="field">
+              <span>Nama pihak A</span>
+              <input type="text" id="namaA" autocomplete="off" placeholder="cth. Bima" />
+            </label>
+            <label class="field">
+              <span>Tanggal lahir pihak A</span>
+              <input type="date" id="tglA" aria-describedby="errA" />
+            </label>
+            <p class="err" id="errA" role="alert"></p>
+          </div>
+          <div class="person person-b">
+            <div class="person-head"><span class="person-badge" aria-hidden="true">B</span><strong>Pihak B</strong></div>
+            <label class="field">
+              <span>Nama pihak B</span>
+              <input type="text" id="namaB" autocomplete="off" placeholder="cth. Sari" />
+            </label>
+            <label class="field">
+              <span>Tanggal lahir pihak B</span>
+              <input type="date" id="tglB" aria-describedby="errB" />
+            </label>
+            <p class="err" id="errB" role="alert"></p>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.8-9C.6 8.9 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.1 3.9 3.5 7-2.3 4.4-9.8 9-9.8 9z" stroke-linejoin="round" transform="scale(0.92) translate(1,0)"/></svg>
+              Hitung Kecocokan
+            </button>
+            <button type="button" class="btn-ghost" id="btnContoh">Isi contoh</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ HASIL ============ -->
+      <div id="hasil" aria-live="polite">
+        <section class="card verdict">
+          <p class="versus" id="vVersus"></p>
+          <p class="cat-name" id="vKategori"></p>
+          <p class="cat-total" id="vTotal"></p>
+          <p class="cat-arti" id="vArti"></p>
+          <div class="meter-wrap">
+            <div class="meter" role="img" aria-label="Meter skor kecocokan"><div class="meter-fill" id="meterFill"></div></div>
+            <div class="meter-meta">
+              <span class="meter-score"><span id="meterNum">0</span><small>/100</small></span>
+              <span class="meter-label" id="meterLabel"></span>
+            </div>
+          </div>
+          <div class="btn-row" style="justify-content:center">
+            <button type="button" class="btn-gold" id="btnSalin">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              Salin hasil
+            </button>
+            <a class="btn btn-wa" id="btnWA" href="#" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+              Kirim via WhatsApp
+            </a>
+          </div>
+        </section>
+
+        <div class="stagger" id="hasilStagger">
+          <section class="card" aria-labelledby="weton-title" style="margin-top:18px">
+            <h2 id="weton-title">Weton Masing-Masing</h2>
+            <p class="hint">Hari kelahiran, pasaran, neptu, dan watak menurut primbon.</p>
+            <div class="weton-grid">
+              <article class="weton-card" id="wetonA"></article>
+              <article class="weton-card" id="wetonB"></article>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="haribaik-title">
+            <h2 id="haribaik-title">Hari Baik Menikah</h2>
+            <p class="hint">Lima tanggal pertama dalam 60 hari ke depan yang memenuhi hitungan (total neptu + neptu hari-H) mod 5 = 3.</p>
+            <ul class="day-list" id="dayList"></ul>
+          </section>
+
+          <details class="card calc" id="calcPanel">
+            <summary>
+              Cara hitungnya
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="calc-body">
+              <ol class="steps" id="calcSteps"></ol>
+              <div class="tables">
+                <table>
+                  <caption>Neptu Hari</caption>
+                  <thead><tr><th>Hari</th><th class="num">Neptu</th></tr></thead>
+                  <tbody id="tblHari"></tbody>
+                </table>
+                <table>
+                  <caption>Neptu Pasaran</caption>
+                  <thead><tr><th>Pasaran</th><th class="num">Neptu</th></tr></thead>
+                  <tbody id="tblPasaran"></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- ============ ENSIKLOPEDIA ============ -->
+      <section class="card" aria-labelledby="ens-title">
+        <h2 id="ens-title">Ensiklopedia 8 Kategori</h2>
+        <p class="hint">Ketuk satu kategori untuk membaca arti dan sarannya — tidak perlu mengisi tanggal dulu.</p>
+        <div class="ens-grid" id="ensGrid" role="group" aria-label="Pilih kategori jodoh"></div>
+        <div class="ens-detail" id="ensDetail" aria-live="polite"></div>
+      </section>
+
+      <!-- ============ RIWAYAT ============ -->
+      <section class="card" aria-labelledby="hist-title">
+        <div class="hist-head">
+          <h2 id="hist-title" style="margin:0">Riwayat Pasangan</h2>
+          <button type="button" class="link-btn" id="btnHapusSemua" hidden>Hapus semua</button>
+        </div>
+        <p class="hint">Hasil terakhir tersimpan di perangkat ini (maksimal 12). Ketuk untuk membuka kembali.</p>
+        <p class="hist-empty" id="histEmpty">Belum ada riwayat. Hitung pasangan pertamamu di atas.</p>
+        <ul class="hist-list" id="histList"></ul>
+      </section>
+
+      <footer>
+        <p class="disc">Primbon adalah tradisi budaya Jawa, bukan kepastian nasib. Hasil ini bahan renungan, bukan vonis.</p>
+        <p class="src">Metode bagi-8 dari Primbon Betaljemur Adammakna.</p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status">Tersalin</div>
+
+    <script>
+      "use strict";
+      /* ================= DATA ================= */
+      var HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      var NEPTU_HARI = { Minggu: 5, Senin: 4, Selasa: 3, Rabu: 7, Kamis: 8, Jumat: 6, Sabtu: 9 };
+      var PASARAN = ["Legi", "Pahing", "Pon", "Wage", "Kliwon"];
+      var NEPTU_PASARAN = { Legi: 5, Pahing: 9, Pon: 7, Wage: 4, Kliwon: 8 };
+      var BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+      var WATAK_HARI = {
+        Minggu: "Mudah bergaul, ramah, dan menyenangkan, namun cenderung sensitif.",
+        Senin: "Murah hati dan memperhatikan penampilan; di sisi lain suka membanggakan diri dan keras kepala.",
+        Selasa: "Berjiwa sosial, penolong, dan setia kawan; namun sensitif dan terkadang emosional.",
+        Rabu: "Pendiam, tenang, ramah, dan berwibawa; pekerja keras dan penyayang keluarga.",
+        Kamis: "Bersemangat, gigih, dan pantang menyerah; namun mudah curiga dan banyak bicara.",
+        Jumat: "Pendiam, berwibawa, dan dikagumi banyak orang; terkadang egois dan keras kepala.",
+        Sabtu: "Pendirian kuat, tegar, murah hati, dan penolong; namun kadang egois dan merasa paling benar."
+      };
+      var WATAK_PASARAN = {
+        Legi: "Jujur, murah hati, dan loyal. Sering menjadi penengah.",
+        Pahing: "Ambisius, berani, dan suka berpetualang; terkadang keras kepala.",
+        Pon: "Berjiwa sosial, murah senyum, dan mudah beradaptasi.",
+        Wage: "Mandiri, pekerja keras, dan bertanggung jawab; kadang terlihat pendiam.",
+        Kliwon: "Kharismatik, misterius, dan berintuisi tajam."
+      };
+
+      /* sisa -> kategori (0 = Pesthi) */
+      var KATEGORI = {
+        1: { nama: "Pegat", skor: 30, arti: "Berpotensi renggang dan sering berselisih; perlu dirawat dengan sengaja, saling mengalah dan menjaga komunikasi.", saran: "Jadwalkan waktu bicara berdua secara rutin, selesaikan selisih di hari yang sama, dan jangan libatkan pihak ketiga dalam urusan rumah tangga." },
+        2: { nama: "Ratu", skor: 96, arti: "Sangat baik. Pasangan yang serasi, dihormati tetangga dan disegani lingkungan.", saran: "Pertahankan rasa saling menghormati ini; jangan biarkan kesibukan menggerus waktu berdua yang berkualitas." },
+        3: { nama: "Jodoh", skor: 92, arti: "Sangat cocok. Saling menerima kelebihan dan kekurangan, rukun sampai tua.", saran: "Rawat kecocokan ini dengan terus saling mendukung dan tidak menyepelekan pasangan dalam hal sekecil apa pun." },
+        4: { nama: "Topo", skor: 68, arti: "Awal pernikahan penuh penyesuaian dan ujian, tapi membaik seiring waktu.", saran: "Bersabarlah di tahun-tahun awal; sepakati soal keuangan dan pembagian peran sejak awal agar masa penyesuaian lebih cepat berlalu." },
+        5: { nama: "Tinari", skor: 82, arti: "Rezeki lapang, mudah mencari nafkah, rumah tangga berkecukupan.", saran: "Kelola rezeki dengan bijak: sisihkan untuk tabungan, dana darurat, dan berbagi agar keberkahan bertahan lama." },
+        6: { nama: "Padu", skor: 58, arti: "Sering berselisih soal kecil; jangan biarkan masalah kecil menumpuk.", saran: "Terapkan aturan jeda sepuluh menit sebelum membahas hal yang memanas, dan biasakan menyelesaikan satu masalah sampai tuntas." },
+        7: { nama: "Sujanan", skor: 42, arti: "Ujian kepercayaan; jaga kesetiaan dan jauhi pihak ketiga.", saran: "Bangun transparansi sejak awal: jujur soal pergaulan dan keuangan, serta jaga batas yang sehat dengan lawan jenis." },
+        0: { nama: "Pesthi", skor: 90, arti: "Rukun, tenteram, dan damai tanpa rintangan berarti.", saran: "Jangan terlena oleh kelancaran; tetap sisipkan kejutan kecil dan waktu berkualitas agar keharmonisan terus terjaga." }
+      };
+      var URUTAN_KATEGORI = [1, 2, 3, 4, 5, 6, 7, 0]; /* Pegat..Pesthi */
+
+      /* ================= HITUNGAN WETON ================= */
+      var MS_PER_HARI = 86400000;
+      var JANGKAR = Date.UTC(1945, 7, 17); /* 17 Agustus 1945 = Legi */
+
+      function parseTanggal(str) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || "");
+        if (!m) return null;
+        var utc = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+        var d = new Date(utc);
+        if (d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return null;
+        return utc;
+      }
+      function hitungWeton(utc) {
+        var d = new Date(utc);
+        var hari = HARI[d.getUTCDay()];
+        var selisih = Math.round((utc - JANGKAR) / MS_PER_HARI);
+        var idx = ((selisih % 5) + 5) % 5;
+        var pasaran = PASARAN[idx];
+        var neptuHari = NEPTU_HARI[hari];
+        var neptuPasaran = NEPTU_PASARAN[pasaran];
+        return { hari: hari, pasaran: pasaran, neptuHari: neptuHari, neptuPasaran: neptuPasaran, neptu: neptuHari + neptuPasaran, utc: utc };
+      }
+      function formatTanggal(utc) {
+        var d = new Date(utc);
+        return d.getUTCDate() + " " + BULAN[d.getUTCMonth()] + " " + d.getUTCFullYear();
+      }
+      function labelSkor(skor) {
+        if (skor >= 85) return "Sangat Serasi";
+        if (skor >= 60) return "Serasi, Ada Catatan";
+        return "Perlu Dirawat";
+      }
+      function hariBaik(totalNeptu) {
+        var hasil = [];
+        var now = new Date();
+        var start = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        for (var i = 0; i < 60 && hasil.length < 5; i++) {
+          var utc = start + i * MS_PER_HARI;
+          var w = hitungWeton(utc);
+          if ((totalNeptu + w.neptu) % 5 === 3) hasil.push(w);
+        }
+        return hasil;
+      }
+
+      /* ================= ELEMEN ================= */
+      function $(id) { return document.getElementById(id); }
+      var form = $("form"), namaA = $("namaA"), namaB = $("namaB"), tglA = $("tglA"), tglB = $("tglB");
+      var errA = $("errA"), errB = $("errB");
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* batasi tanggal maksimum = hari ini */
+      (function () {
+        var n = new Date();
+        var s = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+        tglA.max = s; tglB.max = s;
+      })();
+
+      function validasiTgl(input, errEl, label) {
+        var v = input.value;
+        errEl.textContent = ""; errEl.classList.remove("show");
+        input.removeAttribute("aria-invalid");
+        if (!v || parseTanggal(v) === null) {
+          errEl.textContent = "Tanggal lahir " + label + " belum diisi dengan benar. Pilih tanggal yang valid.";
+          errEl.classList.add("show"); input.setAttribute("aria-invalid", "true");
+          return null;
+        }
+        var utc = parseTanggal(v);
+        var now = new Date();
+        var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        if (utc > today) {
+          errEl.textContent = "Tanggal lahir " + label + " tidak boleh di masa depan.";
+          errEl.classList.add("show"); input.setAttribute("aria-invalid", "true");
+          return null;
+        }
+        return utc;
+      }
+
+      /* ================= RENDER HASIL ================= */
+      var hasilTerakhir = null;
+
+      function renderWetonCard(el, label, nama, w) {
+        el.innerHTML =
+          '<p class="who">' + label + "</p>" +
+          '<p class="wname">' + escapeHtml(nama) + "</p>" +
+          '<p class="wname" style="font-size:1.3rem;color:var(--gold-deep)">' + w.hari + " " + w.pasaran + "</p>" +
+          '<span class="neptu-big"><b>' + w.neptu + '</b><span>neptu total (' + w.neptuHari + " hari + " + w.neptuPasaran + " pasaran)</span></span>" +
+          '<dl class="watak">' +
+          "<dt>Watak hari " + w.hari + "</dt><dd>" + WATAK_HARI[w.hari] + "</dd>" +
+          "<dt>Watak pasaran " + w.pasaran + "</dt><dd>" + WATAK_PASARAN[w.pasaran] + "</dd>" +
+          "</dl>";
+      }
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function animasiMeter(skor) {
+        var fill = $("meterFill"), num = $("meterNum");
+        if (reducedMotion) { fill.style.width = skor + "%"; num.textContent = skor; return; }
+        fill.style.transition = "none"; fill.style.width = "0%"; num.textContent = "0";
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            fill.style.transition = "width 1.1s cubic-bezier(.22,.8,.3,1)";
+            fill.style.width = skor + "%";
+            var t0 = performance.now(), dur = 1100;
+            (function tick(t) {
+              var p = Math.min(1, (t - t0) / dur);
+              num.textContent = Math.round(skor * (1 - Math.pow(1 - p, 3)));
+              if (p < 1) requestAnimationFrame(tick);
+            })(t0);
+          });
+        });
+      }
+
+      function tampilkanHasil(data, simpan) {
+        var wA = hitungWeton(data.utcA), wB = hitungWeton(data.utcB);
+        var total = wA.neptu + wB.neptu;
+        var sisa = total % 8;
+        var kat = KATEGORI[sisa];
+        hasilTerakhir = { data: data, wA: wA, wB: wB, total: total, sisa: sisa, kat: kat };
+
+        $("vVersus").textContent = data.namaA + "  ×  " + data.namaB;
+        $("vKategori").textContent = kat.nama;
+        $("vTotal").textContent = "Total neptu " + total + " · Sisa bagi-8: " + sisa;
+        $("vArti").textContent = kat.arti;
+        $("meterLabel").textContent = labelSkor(kat.skor);
+
+        renderWetonCard($("wetonA"), "Pihak A · Lahir " + formatTanggal(data.utcA), data.namaA, wA);
+        renderWetonCard($("wetonB"), "Pihak B · Lahir " + formatTanggal(data.utcB), data.namaB, wB);
+
+        var list = $("dayList");
+        list.innerHTML = "";
+        hariBaik(total).forEach(function (w) {
+          var li = document.createElement("li");
+          var d = new Date(w.utc);
+          li.innerHTML =
+            '<span class="day-num">' + d.getUTCDate() + "</span>" +
+            '<span><span class="d-main">' + w.hari + ", " + formatTanggal(w.utc) + '</span><br><span class="d-sub">Weton ' + w.hari + " " + w.pasaran + "</span></span>" +
+            '<span class="d-neptu">Neptu ' + w.neptu + "</span>";
+          list.appendChild(li);
+        });
+
+        $("calcSteps").innerHTML =
+          "<li>Weton <b>" + escapeHtml(data.namaA) + "</b>: lahir " + formatTanggal(data.utcA) + " jatuh pada <b>" + wA.hari + " " + wA.pasaran + "</b>. Neptu = " + wA.neptuHari + " (hari) + " + wA.neptuPasaran + " (pasaran) = <b>" + wA.neptu + "</b>.</li>" +
+          "<li>Weton <b>" + escapeHtml(data.namaB) + "</b>: lahir " + formatTanggal(data.utcB) + " jatuh pada <b>" + wB.hari + " " + wB.pasaran + "</b>. Neptu = " + wB.neptuHari + " (hari) + " + wB.neptuPasaran + " (pasaran) = <b>" + wB.neptu + "</b>.</li>" +
+          "<li>Total neptu berdua: " + wA.neptu + " + " + wB.neptu + " = <b>" + total + "</b>.</li>" +
+          "<li>Bagi delapan: " + total + " ÷ 8 = " + Math.floor(total / 8) + " sisa <b>" + sisa + "</b>.</li>" +
+          "<li>Sisa " + sisa + " pada tabel Primbon Betaljemur Adammakna adalah kategori <b>" + kat.nama + "</b> dengan skor kecocokan <b>" + kat.skor + "/100</b>.</li>";
+
+        /* tautan WhatsApp + teks salin */
+        var teks =
+          "*CEK JODOH! — Primbon Jodoh Jawa*\n" +
+          data.namaA + ": " + wA.hari + " " + wA.pasaran + " (neptu " + wA.neptu + ")\n" +
+          data.namaB + ": " + wB.hari + " " + wB.pasaran + " (neptu " + wB.neptu + ")\n" +
+          "Total neptu: " + total + "\n" +
+          "Kategori: *" + kat.nama + "* — Skor " + kat.skor + "/100 (" + labelSkor(kat.skor) + ")\n" +
+          kat.arti;
+        hasilTerakhir.teks = teks;
+        $("btnWA").href = "https://wa.me/?text=" + encodeURIComponent(teks);
+
+        /* tampilkan + animasi */
+        var hasil = $("hasil");
+        var stagger = $("hasilStagger");
+        stagger.classList.remove("stagger");
+        void stagger.offsetWidth; /* paksa reflow agar animasi stagger bisa diulang */
+        stagger.classList.add("stagger");
+        hasil.classList.add("show");
+        animasiMeter(kat.skor);
+        hasil.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+
+        if (kat.nama === "Ratu" || kat.nama === "Jodoh" || kat.nama === "Pesthi") confetti();
+        if (simpan) simpanRiwayat(data, kat);
+      }
+
+      /* ================= FORM ================= */
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var utcA = validasiTgl(tglA, errA, "pihak A");
+        var utcB = validasiTgl(tglB, errB, "pihak B");
+        if (utcA === null || utcB === null) {
+          (utcA === null ? tglA : tglB).focus();
+          return;
+        }
+        tampilkanHasil({
+          namaA: namaA.value.trim() || "Pihak A",
+          namaB: namaB.value.trim() || "Pihak B",
+          utcA: utcA, utcB: utcB,
+          strA: tglA.value, strB: tglB.value
+        }, true);
+      });
+
+      $("btnContoh").addEventListener("click", function () {
+        namaA.value = "Bima"; namaB.value = "Sari";
+        tglA.value = "1996-05-14"; tglB.value = "1998-11-02";
+        errA.classList.remove("show"); errB.classList.remove("show");
+        tglA.removeAttribute("aria-invalid"); tglB.removeAttribute("aria-invalid");
+      });
+
+      /* ================= SALIN ================= */
+      var toastTimer = null;
+      function toast(msg) {
+        var t = $("toast");
+        t.textContent = msg; t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+      }
+      $("btnSalin").addEventListener("click", function () {
+        if (!hasilTerakhir) return;
+        var teks = hasilTerakhir.teks;
+        function done() { toast("Tersalin"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(teks).then(done, function () { fallbackCopy(teks); done(); });
+        } else { fallbackCopy(teks); done(); }
+      });
+      function fallbackCopy(teks) {
+        var ta = document.createElement("textarea");
+        ta.value = teks; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) { /* abaikan */ }
+        document.body.removeChild(ta);
+      }
+
+      /* ================= TABEL NEPTU ================= */
+      (function () {
+        var th = "", tp = "";
+        HARI.forEach(function (h) { th += "<tr><td>" + h + '</td><td class="num">' + NEPTU_HARI[h] + "</td></tr>"; });
+        PASARAN.forEach(function (p) { tp += "<tr><td>" + p + '</td><td class="num">' + NEPTU_PASARAN[p] + "</td></tr>"; });
+        $("tblHari").innerHTML = th;
+        $("tblPasaran").innerHTML = tp;
+      })();
+
+      /* ================= ENSIKLOPEDIA ================= */
+      (function () {
+        var grid = $("ensGrid"), detail = $("ensDetail");
+        URUTAN_KATEGORI.forEach(function (sisaKey) {
+          var kat = KATEGORI[sisaKey];
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "ens-btn"; b.setAttribute("aria-pressed", "false");
+          b.innerHTML = '<span class="e-name">' + kat.nama + '</span><span class="e-score">Skor ' + kat.skor + " · " + labelSkor(kat.skor) + "</span>";
+          b.addEventListener("click", function () {
+            var btns = grid.querySelectorAll(".ens-btn");
+            for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", "false");
+            b.setAttribute("aria-pressed", "true");
+            detail.innerHTML =
+              "<h3>" + kat.nama + "</h3>" +
+              "<p>" + kat.arti + "</p>" +
+              '<p class="saran-label">Saran</p><p>' + kat.saran + "</p>" +
+              '<p style="margin-top:10px;font-weight:700;color:var(--maroon)">Skor kecocokan: ' + kat.skor + "/100 · " + labelSkor(kat.skor) + "</p>";
+            detail.classList.add("show");
+          });
+          grid.appendChild(b);
+        });
+      })();
+
+      /* ================= RIWAYAT (localStorage) ================= */
+      var LS_KEY = "cekjodoh-riwayat";
+      function bacaRiwayat() {
+        try {
+          var raw = localStorage.getItem(LS_KEY);
+          var arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+      function tulisRiwayat(arr) {
+        try { localStorage.setItem(LS_KEY, JSON.stringify(arr.slice(0, 12))); } catch (e) { /* abaikan */ }
+      }
+      function simpanRiwayat(data, kat) {
+        var arr = bacaRiwayat();
+        arr.unshift({
+          namaA: data.namaA, namaB: data.namaB, strA: data.strA, strB: data.strB,
+          kategori: kat.nama, skor: kat.skor, ts: Date.now()
+        });
+        tulisRiwayat(arr);
+        renderRiwayat();
+      }
+      function renderRiwayat() {
+        var arr = bacaRiwayat();
+        var list = $("histList"), empty = $("histEmpty"), btnAll = $("btnHapusSemua");
+        list.innerHTML = "";
+        empty.style.display = arr.length ? "none" : "block";
+        btnAll.hidden = !arr.length;
+        arr.forEach(function (item, idx) {
+          var li = document.createElement("li");
+          li.className = "hist-item";
+          var open = document.createElement("button");
+          open.type = "button"; open.className = "hist-open";
+          open.innerHTML =
+            '<span class="h-names">' + escapeHtml(item.namaA) + " × " + escapeHtml(item.namaB) + "</span>" +
+            '<span class="h-meta"><b>' + item.kategori + "</b> · Skor " + item.skor + "/100</span>";
+          open.addEventListener("click", function () {
+            var utcA = parseTanggal(item.strA), utcB = parseTanggal(item.strB);
+            if (utcA === null || utcB === null) return;
+            namaA.value = item.namaA === "Pihak A" ? "" : item.namaA;
+            namaB.value = item.namaB === "Pihak B" ? "" : item.namaB;
+            tglA.value = item.strA; tglB.value = item.strB;
+            tampilkanHasil({ namaA: item.namaA, namaB: item.namaB, utcA: utcA, utcB: utcB, strA: item.strA, strB: item.strB }, false);
+          });
+          var del = document.createElement("button");
+          del.type = "button"; del.className = "hist-del";
+          del.setAttribute("aria-label", "Hapus riwayat " + item.namaA + " dan " + item.namaB);
+          del.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+          del.addEventListener("click", function () {
+            var a = bacaRiwayat();
+            a.splice(idx, 1);
+            tulisRiwayat(a);
+            renderRiwayat();
+            toast("Riwayat dihapus");
+          });
+          li.appendChild(open); li.appendChild(del);
+          list.appendChild(li);
+        });
+      }
+      $("btnHapusSemua").addEventListener("click", function () {
+        tulisRiwayat([]);
+        renderRiwayat();
+        toast("Semua riwayat dihapus");
+      });
+      renderRiwayat();
+
+      /* ================= CONFETTI ================= */
+      function confetti() {
+        if (reducedMotion) return;
+        var canvas = $("confetti");
+        if (!canvas) return;
+        var ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        var colors = ["#7A1F1F", "#B98A1D", "#D9A93F", "#A8442E", "#E8CF8F"];
+        var parts = [];
+        for (var i = 0; i < 90; i++) {
+          parts.push({
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * canvas.height * 0.35,
+            w: 5 + Math.random() * 6, h: 8 + Math.random() * 8,
+            vy: 1.6 + Math.random() * 2.4, vx: -0.8 + Math.random() * 1.6,
+            rot: Math.random() * Math.PI, vr: -0.08 + Math.random() * 0.16,
+            color: colors[i % colors.length]
+          });
+        }
+        var start = performance.now();
+        (function frame(t) {
+          var elapsed = t - start;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          parts.forEach(function (p) {
+            p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+            ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(0, 1 - elapsed / 3200);
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          if (elapsed < 3200) requestAnimationFrame(frame);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        })(start);
+      }
+    </script>
+  </body>
+</html>
